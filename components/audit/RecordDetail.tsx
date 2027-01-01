@@ -23,6 +23,8 @@ function cellTone(value: string) {
 }
 
 const isNumeric = (v: string) => /^-?[\d,.]+(\s?(kg|개|장|%|℃))?$/.test(v.trim());
+/* 짧은 값은 한 줄로 둔다. 숫자가 없는 긴 이름(원료명 등)은 자리가 모자랄 때 줄을 바꿔 표가 잘리지 않게 한다. */
+const keepOneLine = (v: string) => v.length <= 18 && (v.length <= 12 || /\d/.test(v));
 
 interface Props {
   record: AuditRecord;
@@ -152,7 +154,7 @@ export default function RecordDetail({ record, chain }: Props) {
                     {r.map((v, ci) => (
                       <td
                         key={ci}
-                        className={`px-4 py-2 align-top ${isNumeric(v) ? "tabular-nums" : ""} ${v.length <= 18 ? "whitespace-nowrap" : ""} ${cellTone(v)}`}
+                        className={`px-4 py-2 align-top ${isNumeric(v) ? "tabular-nums" : ""} ${keepOneLine(v) ? "whitespace-nowrap" : ""} ${cellTone(v)}`}
                       >
                         {v}
                       </td>
